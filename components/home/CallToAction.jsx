@@ -5,7 +5,7 @@ import HouseHeart from "@/components/ui/HouseHeart";
 import { site } from "@/data/site";
 
 // Green "contact us" banner with a wavy top. Inner pages use it too, with their own title.
-export default function CallToAction({ title = "Let Us Help You Feel at Home.", className = "" }) {
+export default function CallToAction({ title = "Let Us Help You Feel at Home.", Icon = HouseHeart, className = "" }) {
   return (
     <section className={`relative text-white ${className}`}>
       {/* Wavy top edge */}
@@ -31,13 +31,13 @@ export default function CallToAction({ title = "Let Us Help You Feel at Home.", 
         <div className="absolute right-0 bottom-0 hidden h-full w-[8rem] rounded-tl-[100%] bg-linear-to-br from-transparent to-[#4c9a3e] xl:block" />
 
         <div className="home-wrap relative flex flex-col items-center gap-6 pt-3 pb-9 text-center xl:-mt-[1.55rem] xl:flex-row xl:gap-0 xl:max-w-none xl:pr-[5.7rem] xl:pl-[5.5rem] min-[90rem]:pl-[7.3rem] xl:pt-0 xl:pb-[1.7rem] xl:text-left">
-          <HouseHeart className="hidden shrink-0 text-[5.2rem] xl:block" />
+          <Icon className="hidden shrink-0 text-[5.2rem] xl:block" />
           <div className="xl:ml-[2.2rem] xl:border-l xl:border-white/70 xl:py-[0.2rem] xl:pr-6 xl:pl-[2.6rem]">
             <h2 className="text-[1.8rem] leading-tight font-semibold xl:text-[2.05rem]">{title}</h2>
             <p className="mt-0.5 text-[1.08rem] xl:text-[1.04rem]">Get the quality care and support you or your loved one deserves.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-x-[2.2rem] gap-y-3 xl:ml-auto xl:flex-nowrap">
-            <Button href="/contact-us" variant="white" className="whitespace-nowrap">
+            <Button href="/#contact" variant="white" className="whitespace-nowrap">
               Contact Us <FiArrowRight className="text-xl" />
             </Button>
             <Button href={`tel:${site.phone}`} variant="outlineWhite" className="px-6! whitespace-nowrap">

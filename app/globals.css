@@ -33,16 +33,16 @@
   }
 }
 
-/* Large screens: all sizes grow and shrink with the screen width,
+/* Home page, large screens: all sizes grow and shrink with the screen width,
    so the curves, photos and text always line up. 90rem = the full screen width. */
 @media (min-width: 80rem) {
-  html {
+  html:has(.home-page) {
     font-size: calc(100vw / 90);
   }
 }
 
 @layer components {
-  /* Page container, used on every page */
+  /* Page container for the header, footer and home page */
   .home-wrap {
     width: 100%;
     max-width: 81.5rem;
@@ -50,7 +50,7 @@
     padding-inline: 1.25rem;
   }
 
-  /* Section heading, with the short green line under it */
+  /* Home page section heading, with the short green line under it */
   .section-title {
     font-size: clamp(1.75rem, 2.7vw, 2.4rem);
     font-weight: 700;
@@ -65,9 +65,35 @@
     background: var(--color-brand);
   }
 
-  /* Inner pages: section spacing and white card */
+  /* About page: container, small green label and section heading */
+  .about-wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .about-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+  .about-title {
+    font-size: clamp(2.1rem, 3.3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #111820;
+  }
+
+  /* Inner pages: page container, section spacing and white card */
+  .wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
   .sec {
-    padding-block: clamp(3.5rem, 6vw, 5rem);
+    padding-block: 4rem;
   }
   .card {
     border: 1px solid var(--color-line);

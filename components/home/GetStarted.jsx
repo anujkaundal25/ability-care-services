@@ -1,5 +1,6 @@
 import AnimatedCard from "@/components/ui/AnimatedCard";
 import Button from "@/components/ui/Button";
+import { site } from "@/data/site";
 
 const options = [
   {
@@ -10,15 +11,15 @@ const options = [
   },
   {
     title: "Set an appointment",
-    text: "Is there anything you wish to discuss with our team? Ask for a time that suits you.",
-    button: "Request a time",
-    href: "/appointment",
+    text: "Is there anything you wish to discuss with our team? Call to arrange a time that suits you.",
+    button: `Call ${site.phone}`,
+    href: `tel:${site.phone}`,
   },
   {
     title: "Refer someone",
     text: "Do you know a friend, relative, or colleague who needs care? We would be glad to help them too.",
     button: "Send a referral",
-    href: "/referrals",
+    href: "/contact-us",
   },
 ];
 

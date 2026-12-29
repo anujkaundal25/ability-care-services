@@ -23,7 +23,8 @@ export default function ClientStories() {
         </div>
 
         <div className="border-brand/30 sm:border-l sm:py-5 sm:pl-6 xl:ml-[1.2rem] xl:py-[1.6rem] xl:pl-[3.6rem]">
-          <Button href="/stories" className="whitespace-nowrap max-sm:w-full">
+          {/* Not active yet. To turn it on, add: href={`${site.url}/home-health-care-stories-from-clients`} */}
+          <Button className="whitespace-nowrap max-sm:w-full">
             Read More <FiArrowRight className="text-xl" />
           </Button>
         </div>
