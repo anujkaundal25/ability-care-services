@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaMapMarkerAlt, FaPhoneAlt, FaRegClock } from "react-icons/fa";
 import { TbRosetteDiscountCheck } from "react-icons/tb";
@@ -58,14 +57,8 @@ export default function Footer() {
                 <br />
                 {site.addressLine2}
                 <br />
-                <a
-                  href={site.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand underline"
-                >
-                  View Map & Directions
-                </a>
+                {/* Not active yet. The address is "mapUrl" in data/site.js */}
+                <span className="text-brand">View Map & Directions</span>
               </ContactRow>
               <ContactRow Icon={FaPhoneAlt}>
                 Phone & After Hours: <a href={`tel:${site.phone}`}>{site.phone}</a>
@@ -92,16 +85,15 @@ export default function Footer() {
   );
 }
 
+// The names are plain text for now, without links
 function FooterColumn({ title, links }) {
   return (
     <div>
       <h2 className="text-base font-bold tracking-normal">{title}</h2>
       <ul className="mt-2 space-y-1 text-[1.02rem]">
         {links.map((link) => (
-          <li key={link.label}>
-            <Link href={link.href} className="whitespace-nowrap hover:text-brand hover:underline">
-              {link.label}
-            </Link>
+          <li key={link.label} className="whitespace-nowrap">
+            {link.label}
           </li>
         ))}
       </ul>

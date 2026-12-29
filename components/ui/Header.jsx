@@ -12,10 +12,10 @@ import { headerMenu, resourceLinks, services, site } from "@/data/site";
 // On large screens "Contact Us" is the green button, so it is not repeated in the menu
 const desktopMenu = headerMenu.filter((item) => item.label !== "Contact Us");
 
-// These menu items open a list
+// These menu items open a list. The names are plain text for now, without links.
 const menuLists = {
   Services: services.map((service) => ({ label: service.title })),
-  Resources: resourceLinks,
+  Resources: resourceLinks.map((link) => ({ label: link.label })),
 };
 
 export default function Header() {

@@ -19,6 +19,11 @@ const baseStyle =
 export default function Button({ href, variant = "primary", className = "", children }) {
   const buttonClass = `${baseStyle} ${styles[variant]} ${className}`;
 
+  // No "href" yet: it looks like a button but does not open anything
+  if (!href) {
+    return <span className={`${buttonClass} pointer-events-none`}>{children}</span>;
+  }
+
   // Links to pages on this website
   if (href.startsWith("/")) {
     return (

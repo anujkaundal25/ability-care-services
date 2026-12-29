@@ -4,7 +4,6 @@ import { LuCalendarDays, LuShieldCheck } from "react-icons/lu";
 import { TbHome } from "react-icons/tb";
 import HeroArt from "@/components/home/HeroArt";
 import Button from "@/components/ui/Button";
-import { site } from "@/data/site";
 
 const features = [
   { line1: "Care in the", line2: "Comfort of Home", Icon: TbHome },
@@ -37,11 +36,8 @@ export default function Hero() {
             <Button href="/#services" className="px-6! max-sm:w-full">
               Explore Our Services <FiArrowRight className="text-xl" />
             </Button>
-            <Button
-              href={`${site.url}/home-health-care-set-an-appointment`}
-              variant="outline"
-              className="border! px-5! max-sm:w-full"
-            >
+            {/* Not active yet. To turn it on, add: href={`${site.url}/home-health-care-set-an-appointment`} */}
+            <Button variant="outline" className="border! px-5! max-sm:w-full">
               <LuCalendarDays className="text-xl" /> Schedule an Appointment
             </Button>
           </div>
