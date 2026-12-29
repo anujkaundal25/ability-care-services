@@ -1,26 +1,25 @@
+import Link from "next/link";
 import { FaCalendarAlt, FaEnvelopeOpenText } from "react-icons/fa";
 import AnimatedCard from "@/components/ui/AnimatedCard";
 import SurveyIcon from "@/components/ui/SurveyIcon";
-import { site } from "@/data/site";
 
-// These forms are on the current Ability Care website
 const actions = [
   {
     smallText: "Set an",
     bigText: "Appointment",
-    href: `${site.url}/home-health-care-set-an-appointment`,
+    href: "/appointment",
     Icon: FaCalendarAlt,
   },
   {
     smallText: "Client Satisfaction",
     bigText: "Survey",
-    href: `${site.url}/home-health-care-client-satisfaction-survey`,
+    href: "/survey",
     Icon: SurveyIcon,
   },
   {
     smallText: "Submit your",
     bigText: "Referrals",
-    href: `${site.url}/home-health-care-submit-your-referrals`,
+    href: "/referrals",
     Icon: FaEnvelopeOpenText,
   },
 ];
@@ -31,10 +30,8 @@ export default function QuickActions() {
       <ul className="home-wrap grid gap-5 md:grid-cols-3 md:gap-0 md:divide-x-2 md:divide-line">
         {actions.map(({ smallText, bigText, href, Icon }, index) => (
           <AnimatedCard key={bigText} index={index} className="flex md:justify-center">
-            <a
+            <Link
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
               className="group flex items-center gap-4 text-lg leading-tight transition duration-300 ease-out hover:-translate-y-1 hover:text-brand xl:text-xl"
             >
               <Icon
@@ -49,7 +46,7 @@ export default function QuickActions() {
                   <span className="block h-0.5 origin-left scale-x-0 bg-brand transition duration-300 ease-out group-hover:scale-x-100" />
                 </strong>
               </span>
-            </a>
+            </Link>
           </AnimatedCard>
         ))}
       </ul>

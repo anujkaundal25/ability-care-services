@@ -1,4 +1,4 @@
-// Links shown on the Resources page (app/home-health-care-resources/page.jsx)
+// Links shown on the Resources page (app/resources/page.jsx)
 export const resources = [
   {
     title: "Alzheimer's Association",

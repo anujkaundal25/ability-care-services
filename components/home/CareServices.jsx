@@ -131,7 +131,7 @@ function Card({ index, service, isChosen, onChoose }) {
       <div className="mt-auto pt-3">
         {isChosen ? (
           <Link
-            href="/home-health-care-contact-us"
+            href="/contact-us"
             aria-label={`Contact us about ${title}`}
             className={`${arrow} z-10 bg-white text-ink before:bg-[#ffc81f] focus-visible:outline-white`}
           >

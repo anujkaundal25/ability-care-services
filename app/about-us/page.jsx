@@ -91,7 +91,7 @@ function Intro() {
                 Finding the “ability” in
               </span>
               <span className="-ml-[0.04em] mt-1 block text-[min(19vw,9.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em]">
-                <span className="text-[#6f9b84]/70">dis</span>
+                <span className="text-[#6f9b84]/70">Dis</span>
                 <span className="text-brand">ability</span>
               </span>
             </h1>

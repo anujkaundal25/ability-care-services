@@ -37,7 +37,7 @@ export default function CallToAction({ title = "Let Us Help You Feel at Home.", 
             <p className="mt-0.5 text-[1.08rem] xl:text-[1.04rem]">Get the quality care and support you or your loved one deserves.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-x-[2.2rem] gap-y-3 xl:ml-auto xl:flex-nowrap">
-            <Button href="/#contact" variant="white" className="whitespace-nowrap">
+            <Button href="/contact-us" variant="white" className="whitespace-nowrap">
               Contact Us <FiArrowRight className="text-xl" />
             </Button>
             <Button href={`tel:${site.phone}`} variant="outlineWhite" className="px-6! whitespace-nowrap">

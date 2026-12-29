@@ -36,8 +36,7 @@ export default function Hero() {
             <Button href="/#services" className="px-6! max-sm:w-full">
               Explore Our Services <FiArrowRight className="text-xl" />
             </Button>
-            {/* Not active yet. To turn it on, add: href={`${site.url}/home-health-care-set-an-appointment`} */}
-            <Button variant="outline" className="border! px-5! max-sm:w-full">
+            <Button href="/appointment" variant="outline" className="border! px-5! max-sm:w-full">
               <LuCalendarDays className="text-xl" /> Schedule an Appointment
             </Button>
           </div>

@@ -1,25 +1,24 @@
 import AnimatedCard from "@/components/ui/AnimatedCard";
 import Button from "@/components/ui/Button";
-import { site } from "@/data/site";
 
 const options = [
   {
     title: "Enroll a loved one",
     text: "Help them live the life they deserve. Fill out the enrollment form online.",
     button: "Enroll online",
-    href: "/home-health-care-enrollment",
+    href: "/enrollment",
   },
   {
     title: "Set an appointment",
-    text: "Is there anything you wish to discuss with our team? Call to arrange a time that suits you.",
-    button: `Call ${site.phone}`,
-    href: `tel:${site.phone}`,
+    text: "Is there anything you wish to discuss with our team? Ask for a time that suits you.",
+    button: "Request a time",
+    href: "/appointment",
   },
   {
     title: "Refer someone",
     text: "Do you know a friend, relative, or colleague who needs care? We would be glad to help them too.",
     button: "Send a referral",
-    href: "/home-health-care-contact-us",
+    href: "/referrals",
   },
 ];
 

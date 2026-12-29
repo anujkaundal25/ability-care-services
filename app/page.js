@@ -8,10 +8,9 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import CallToAction from "@/components/home/CallToAction";
 
 // Home page: 8 sections. Each section is a separate file in components/home.
-// The "home-page" class makes the design grow with the screen (see app/globals.css).
 export default function HomePage() {
   return (
-    <div className="home-page overflow-x-clip">
+    <div className="overflow-x-clip">
       <Hero />
       <OurMission />
       <WhyHome />

@@ -22,7 +22,7 @@ export default function OurTeam() {
             standards, so your family is in capable and competent hands.
           </p>
           <div className="mt-7 flex flex-wrap gap-4">
-            <Button href="/home-health-care-about-us">About our team</Button>
+            <Button href="/about-us">About our team</Button>
             <Button href="/careers" variant="outline">
               Work with us
             </Button>
