@@ -10,6 +10,9 @@ export const showCprClasses = false;
 
 export const accreditation = "ACHC Accredited";
 
+// The opening hours are hidden. Change this to true to show them in the footer and on the Contact page.
+export const showHours = false;
+
 // Contact details
 export const site = {
   url: "https://abilitycareservices.com",
@@ -48,7 +51,7 @@ export const quickLinks = [
   { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Careers", href: "/careers" },
-  { label: "Enrollment", href: "/home-health-care-enrollment" },
+  { label: "Enrollment", href: "#home-health-care-enrollment" },
 ];
 
 // Also used in the "Resources" list in the header

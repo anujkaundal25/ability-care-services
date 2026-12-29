@@ -1,7 +1,7 @@
 import { FaClock, FaEnvelope, FaFax, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import Form from "@/components/Form";
 import PageHero from "@/components/ui/PageHero";
-import { site } from "@/data/site";
+import { showHours, site } from "@/data/site";
 
 export const metadata = {
   title: "Contact Us",
@@ -16,7 +16,7 @@ const contactDetails = [
   { text: `Phone & After Hours: ${site.phone}`, Icon: FaPhoneAlt },
   { text: `Fax: ${site.fax}`, Icon: FaFax },
   { text: site.email, Icon: FaEnvelope },
-  { text: `${site.weekdayHours}. ${site.weekendHours}`, Icon: FaClock },
+  ...(showHours ? [{ text: `${site.weekdayHours}. ${site.weekendHours}`, Icon: FaClock }] : []),
 ];
 
 const formFields = [

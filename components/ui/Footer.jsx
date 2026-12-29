@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaMapMarkerAlt, FaPhoneAlt, FaRegClock } from "react-icons/fa";
 import { TbRosetteDiscountCheck } from "react-icons/tb";
-import { accreditation, quickLinks, resourceLinks, services, site, socialLinks } from "@/data/site";
+import { accreditation, quickLinks, resourceLinks, services, showHours, site, socialLinks } from "@/data/site";
 
 const serviceLinks = services.map((service) => ({
   label: service.title,
@@ -68,11 +68,13 @@ export default function Footer() {
               <ContactRow Icon={FaEnvelope}>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </ContactRow>
-              <ContactRow Icon={FaRegClock}>
-                {site.weekdayHours}
-                <br />
-                {site.weekendHours}
-              </ContactRow>
+              {showHours && (
+                <ContactRow Icon={FaRegClock}>
+                  {site.weekdayHours}
+                  <br />
+                  {site.weekendHours}
+                </ContactRow>
+              )}
             </address>
           </div>
         </div>
