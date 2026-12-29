@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Website colours. Change them here to update every page.
+   Use them as classes: bg-brand, text-brand, border-line, ... */
+@theme {
+  --color-brand: #05603e; /* main green: buttons, icons, links */
+  --color-brand-dark: #105b49; /* green backgrounds */
+  --color-brand-light: #e6f3e6; /* light green icon boxes */
+  --color-mist: #f1f7f4; /* light green page banners */
+  --color-soft: #f8f9fa; /* light grey sections */
+  --color-line: #e4e7e6; /* borders and dividers */
+  --color-ink: #18241f; /* text */
+}
+
+/* Default look of HTML elements */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    color: var(--color-ink);
+    background: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+  }
+}
+
+@layer components {
+  /* Page container for the header, footer and home page */
+  .home-wrap {
+    width: 100%;
+    max-width: 81.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* Home page section heading, with the short green line under it */
+  .section-title {
+    font-size: clamp(1.75rem, 2.7vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+  }
+  .title-line {
+    width: 4.25rem;
+    height: 4px;
+    margin-top: 0.75rem;
+    border-radius: 99px;
+    background: var(--color-brand);
+  }
+
+  /* Inner pages: page container, section spacing and white card */
+  .wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .sec {
+    padding-block: 4rem;
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    background: #fff;
+  }
+}
+
+/* Accessibility: visible keyboard focus and reduced motion */
+:focus-visible {
+  outline: 3px solid #dc2626;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

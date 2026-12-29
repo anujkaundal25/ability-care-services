@@ -1,0 +1,17 @@
+# Installed packages (npm install creates them again)
+node_modules/
+
+# Build files
+.next/
+out/
+
+# Private settings
+.env*
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
