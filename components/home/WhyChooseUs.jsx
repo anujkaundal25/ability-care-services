@@ -78,7 +78,7 @@ function GreenWaves() {
 
 // To change the photo, replace public/home/why-choose-us.webp (same 490:375 shape)
 function CurvedPhoto() {
-  const shape = "M-10 60 C90 50 180 17 268 17 C390 17 479 130 481 252 V375 H-10 Z";
+  const curve = "M-10 60 C90 50 180 17 268 17 C390 17 479 130 481 252 V375";
 
   return (
     <div className="overflow-hidden max-xl:aspect-[490/241] xl:absolute xl:top-0 xl:left-0 xl:w-[47.85%]">
@@ -90,7 +90,7 @@ function CurvedPhoto() {
       >
         <defs>
           <clipPath id="why-photo">
-            <path d={shape} />
+            <path d={`${curve} H-10 Z`} />
           </clipPath>
         </defs>
         <image
@@ -100,7 +100,7 @@ function CurvedPhoto() {
           preserveAspectRatio="none"
           clipPath="url(#why-photo)"
         />
-        <path d={shape} fill="none" stroke="#fff" strokeWidth="6" />
+        <path d={curve} fill="none" stroke="#fff" strokeWidth="6" />
       </svg>
     </div>
   );

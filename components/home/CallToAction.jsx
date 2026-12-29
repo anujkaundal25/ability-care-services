@@ -9,7 +9,7 @@ export default function CallToAction({ title = "Let Us Help You Feel at Home.", 
   return (
     <section className={`relative text-white ${className}`}>
       {/* Wavy top edge */}
-      <svg viewBox="0 355 1024 70" aria-hidden="true" className="block w-full">
+      <svg viewBox="0 355 1024 70" aria-hidden="true" className="block w-full overflow-visible">
         <defs>
           <linearGradient id="cta-lime" x1="0" y1="0" x2="0.3" y2="0">
             <stop offset="0" stopColor="#a5cb45" />
@@ -21,7 +21,7 @@ export default function CallToAction({ title = "Let Us Help You Feel at Home.", 
             <stop offset="1" stopColor="#0a6a37" />
           </linearGradient>
         </defs>
-        <path d="M0 375 C50 350 110 354 150 365 C190 377 215 387 260 394 L0 426 Z" fill="url(#cta-lime)" />
+        <path d="M0 368 C45 342 110 343 155 356 C195 369 218 383 260 394 L0 426 Z" fill="url(#cta-lime)" />
         <path d="M0 393 C50 372 110 374 150 381 C190 387 215 391 250 394 L0 426 Z" fill="#b9dd93" />
         <path d="M0 422 C45 386 100 382 160 385 C300 392 400 402 512 402 C700 402 860 392 1024 364 V426 H0 Z" fill="url(#cta-green)" />
       </svg>

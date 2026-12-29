@@ -41,7 +41,7 @@ function CardShape() {
       className="absolute inset-0 hidden size-full overflow-visible drop-shadow-[0_0.5rem_0.8rem_rgb(20_90_60/0.16)] xl:block"
     >
       <path
-        d="M232 241 H846 C866 241 878 254 878 273 V342 C878 361 866 374 846 374 H195 C178 374 169 359 173 343 L187 283 C194 256 208 241 232 241 Z"
+        d="M226 237 H846 C866 237 878 252 878 273 V342 C878 361 866 374 846 374 H189 C171 374 162 359 166 343 L180 283 C187 253 202 237 226 237 Z"
         fill="#fff"
       />
     </svg>
