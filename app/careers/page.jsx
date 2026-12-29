@@ -1,6 +1,7 @@
 import { FaBriefcase } from "react-icons/fa";
 import CallToAction from "@/components/home/CallToAction";
 import Button from "@/components/ui/Button";
+import AnimatedCard from "@/components/ui/AnimatedCard";
 import PageHero from "@/components/ui/PageHero";
 import Photo from "@/components/ui/Photo";
 import { site } from "@/data/site";
@@ -32,16 +33,18 @@ export default function CareersPage() {
       </PageHero>
 
       <section className="wrap sec grid gap-6 md:grid-cols-2">
-        {jobs.map((job) => (
-          <div key={job.title} className="card">
+        {jobs.map((job, index) => (
+          <AnimatedCard as="div" key={job.title} index={index} className="card">
             <FaBriefcase className="text-3xl text-brand" />
             <h2>{job.title} Applications</h2>
             <p className="my-4">{job.text}</p>
             <Button href={job.href}>Apply for {job.title}</Button>
-          </div>
+          </AnimatedCard>
         ))}
 
-        <Photo src="/home/hero/5.webp" alt="Nurse with a young client" className="min-h-72 rounded-3xl" />
+        <AnimatedCard as="div" className="grid">
+          <Photo src="/home/hero/5.webp" alt="Nurse with a young client" className="min-h-72 rounded-3xl" />
+        </AnimatedCard>
 
         <div>
           <h2 className="mb-4">Why work with us</h2>

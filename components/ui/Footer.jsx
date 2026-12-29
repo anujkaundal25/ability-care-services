@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaMapMarkerAlt, FaPhoneAlt, FaRegClock } from "react-icons/fa";
 import { TbRosetteDiscountCheck } from "react-icons/tb";
+import AnimatedCard from "@/components/ui/AnimatedCard";
 import { accreditation, quickLinks, resourceLinks, services, showHours, site, socialLinks } from "@/data/site";
 
 const serviceLinks = services.map((service) => ({
@@ -49,7 +50,11 @@ export default function Footer() {
           <FooterColumn title="Our Services" links={serviceLinks} />
 
           {/* Contact information */}
-          <div id="contact" className="scroll-mt-28 rounded-2xl bg-linear-to-b from-[#f4f9f4] to-[#eaf5ea] p-5 xl:py-3 xl:pr-3 xl:pl-[1.8rem]">
+          <AnimatedCard
+            as="div"
+            id="contact"
+            className="scroll-mt-28 rounded-2xl bg-linear-to-b from-[#f4f9f4] to-[#eaf5ea] p-5 xl:py-3 xl:pr-3 xl:pl-[1.8rem]"
+          >
             <h2 className="text-base font-bold tracking-normal">Contact Information</h2>
             <address className="mt-2 space-y-2 text-[0.92rem] leading-[1.25rem] not-italic">
               <ContactRow Icon={FaMapMarkerAlt}>
@@ -76,7 +81,7 @@ export default function Footer() {
                 </ContactRow>
               )}
             </address>
-          </div>
+          </AnimatedCard>
         </div>
 
         <p className="mt-6 border-t border-[#cfdad4] xl:mt-3 pt-3 text-center text-sm">

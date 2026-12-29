@@ -5,11 +5,12 @@ import { useEffect, useRef, useState } from "react";
 const DELAY_BETWEEN_CARDS = 120; // milliseconds
 
 /**
- * A list item that opens smoothly the first time it is seen on the screen.
+ * A card that opens smoothly the first time it is seen on the screen.
+ * It is a list item (<li>). Use "as" for another element, e.g. as="article".
  * "index" is the card's place in the row, so the cards open one after another.
  * The animation itself is ".open-card" in app/globals.css.
  */
-export default function AnimatedCard({ index = 0, className = "", children }) {
+export default function AnimatedCard({ as: Tag = "li", index = 0, className = "", children, ...props }) {
   const cardRef = useRef(null);
   const [isSeen, setIsSeen] = useState(false);
 
@@ -28,12 +29,13 @@ export default function AnimatedCard({ index = 0, className = "", children }) {
   }, []);
 
   return (
-    <li
+    <Tag
+      {...props}
       ref={cardRef}
       style={{ animationDelay: `${index * DELAY_BETWEEN_CARDS}ms` }}
       className={`open-card ${isSeen ? "is-seen" : ""} ${className}`}
     >
       {children}
-    </li>
+    </Tag>
   );
 }

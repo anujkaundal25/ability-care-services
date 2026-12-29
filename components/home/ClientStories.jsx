@@ -1,10 +1,11 @@
 import { FiArrowRight } from "react-icons/fi";
 import { RiDoubleQuotesL } from "react-icons/ri";
+import AnimatedCard from "@/components/ui/AnimatedCard";
 import Button from "@/components/ui/Button";
 
 export default function ClientStories() {
   return (
-    <div className="relative z-10 max-xl:mx-auto max-xl:mt-8 max-xl:max-w-3xl max-xl:px-5 xl:absolute xl:top-[21.1rem] xl:left-[15.05rem] xl:h-[11.7rem] xl:w-[62.2rem]">
+    <AnimatedCard as="div" className="relative z-10 max-xl:mx-auto max-xl:mt-8 max-xl:max-w-3xl max-xl:px-5 xl:absolute xl:top-[21.1rem] xl:left-[15.05rem] xl:h-[11.7rem] xl:w-[62.2rem]">
       <CardShape />
 
       <div className="relative flex flex-col gap-5 max-xl:rounded-3xl max-xl:bg-white max-xl:p-6 max-xl:shadow-lg sm:flex-row sm:items-center xl:h-full">
@@ -28,7 +29,7 @@ export default function ClientStories() {
           </Button>
         </div>
       </div>
-    </div>
+    </AnimatedCard>
   );
 }
 

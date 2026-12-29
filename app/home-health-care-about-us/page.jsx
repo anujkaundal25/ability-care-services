@@ -1,4 +1,5 @@
 import CallToAction from "@/components/home/CallToAction";
+import AnimatedCard from "@/components/ui/AnimatedCard";
 import PageHero from "@/components/ui/PageHero";
 import Photo from "@/components/ui/Photo";
 import { mission, site } from "@/data/site";
@@ -27,9 +28,13 @@ export default function AboutUsPage() {
           </p>
           <p className="mt-4 font-bold text-brand">Ability Care Services, Inc. is ACHC accredited.</p>
         </div>
-        <Photo src="/home/hero/2.webp" alt="Nurse and a senior outdoors" className="min-h-72 rounded-3xl" />
+        <AnimatedCard as="div" className="grid">
+          <Photo src="/home/hero/2.webp" alt="Nurse and a senior outdoors" className="min-h-72 rounded-3xl" />
+        </AnimatedCard>
 
-        <Photo src="/home/hero/1.webp" alt="Senior with his grandchildren" className="min-h-72 rounded-3xl" />
+        <AnimatedCard as="div" className="grid">
+          <Photo src="/home/hero/1.webp" alt="Senior with his grandchildren" className="min-h-72 rounded-3xl" />
+        </AnimatedCard>
         <div>
           <h2 className="mb-4">Our Team</h2>
           <p>

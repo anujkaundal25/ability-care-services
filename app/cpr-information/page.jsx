@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Button from "@/components/ui/Button";
+import AnimatedCard from "@/components/ui/AnimatedCard";
 import PageHero from "@/components/ui/PageHero";
 import { cprClasses, cprPolicies, cprPrices } from "@/data/cpr";
 import { showCprClasses, site } from "@/data/site";
@@ -26,11 +27,11 @@ export default function CprInformationPage() {
 
       {/* Classes */}
       <section className="wrap sec grid gap-5 md:grid-cols-3">
-        {cprClasses.map((course) => (
-          <article key={course.title} className="card">
+        {cprClasses.map((course, index) => (
+          <AnimatedCard as="article" key={course.title} index={index % 3} className="card">
             <h2 className="mb-3 text-xl">{course.title}</h2>
             <p>{course.text}</p>
-          </article>
+          </AnimatedCard>
         ))}
       </section>
 
