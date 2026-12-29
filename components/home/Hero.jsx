@@ -1,53 +1,68 @@
 import { FiArrowRight } from "react-icons/fi";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { LuCalendarDays, LuShieldCheck } from "react-icons/lu";
+import { TbHome } from "react-icons/tb";
+import HeroArt from "@/components/home/HeroArt";
 import Button from "@/components/ui/Button";
-import HeroSlider from "@/components/home/HeroSlider";
+import { site } from "@/data/site";
+
+const features = [
+  { line1: "Care in the", line2: "Comfort of Home", Icon: TbHome },
+  { line1: "Dedicated", line2: "& Skilled Team", Icon: HiOutlineUserGroup },
+  { line1: "Personalized", line2: "Care Plans", Icon: LuShieldCheck },
+];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-soft">
-      {/* Left side: text */}
-      <div className="home-wrap flex items-center py-10 lg:min-h-125">
-        <div className="lg:w-2/5 xl:w-[36rem]">
-          <p className="flex items-center gap-3 text-sm font-semibold tracking-widest text-brand uppercase">
+    <section className="relative bg-linear-to-r from-[#eef7f6] to-[#fbfdfc] to-60%">
+      <div className="home-wrap pt-10 xl:h-[34.4rem] xl:pt-[3rem]">
+        <div className="relative z-10 xl:w-[41rem]">
+          <p className="flex items-center gap-4 text-xs font-semibold tracking-[0.1em] text-brand uppercase sm:text-sm sm:tracking-[0.14em]">
             Welcome to Ability Care Services, Inc.
-            <span className="hidden h-0.5 w-14 bg-brand xl:block" />
+            <span className="hidden h-0.5 w-14 bg-brand sm:block" />
           </p>
 
-          <h1 className="mt-4 text-3xl leading-tight font-bold text-wrap text-black sm:text-4xl lg:text-[2rem] xl:text-[2.6rem]">
-            Providing our clients with quality care services in the{" "}
-            <span className="text-brand">comforts of their own homes</span>
+          <h1 className="mt-4 text-[2rem] leading-[1.12] font-bold text-[#1b1f23] sm:text-5xl xl:mt-3 xl:text-[3.2rem] xl:leading-[3.3rem]">
+            Quality Care at Home <br className="hidden sm:block" />
+            for a <span className="text-brand">Healthier, Happier,</span> <br className="hidden sm:block" />
+            More Independent <span className="text-brand">Life</span>
           </h1>
 
-          <p className="mt-4 max-w-[31rem] leading-snug">
-            We understand the importance of being close to a solid support system when going through, or
-            recovering from, the challenges of health. The safety, comfort, and familiarity of the home make
-            it the perfect environment for your elderly or disabled loved ones to receive care in. It’s a
-            place where you can always monitor their progress, actively participate in the implementation of
-            care plans, and reassure them of your love and support.
+          <p className="mt-4 max-w-[31.8rem] text-lg xl:text-[1.16rem] leading-[1.6rem] xl:mt-3">
+            Compassionate, professional, and personalized home healthcare services for seniors, individuals
+            with disabilities, and those recovering at home.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-4 xl:gap-6">
-            <Button href="/#services">
+          <div className="mt-6 flex flex-wrap gap-4 xl:mt-[1.4rem] xl:gap-5">
+            <Button href="/#services" className="px-6! max-sm:w-full">
               Explore Our Services <FiArrowRight className="text-xl" />
             </Button>
-            <Button href="/#contact" variant="outline">
-              Contact Us
+            <Button
+              href={`${site.url}/home-health-care-set-an-appointment`}
+              variant="outline"
+              className="border! px-5! max-sm:w-full"
+            >
+              <LuCalendarDays className="text-xl" /> Schedule an Appointment
             </Button>
           </div>
+
+          <ul className="mt-7 grid gap-4 sm:flex sm:divide-x sm:divide-brand/50 xl:mt-[2.1rem]">
+            {features.map(({ line1, line2, Icon }) => (
+              <li key={line2} className="flex items-center gap-3 sm:pr-5 sm:not-first:pl-1">
+                <Icon className="shrink-0 text-[2.4rem] text-brand" strokeWidth={1.75} aria-hidden="true" />
+                <span className="text-[0.97rem] leading-tight whitespace-nowrap">
+                  {line1}
+                  <br />
+                  <span className="font-medium">{line2}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* Right side: photo slider. "lg:right-10" is the space on the right side of the screen. */}
-      <div className="relative mx-5 mb-8 h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-10 lg:m-0 lg:h-auto lg:w-[54%]">
-        {/* The photo has a slanted left edge on large screens */}
-        <div className="h-full lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
-          <HeroSlider />
-        </div>
-
-        {/* Green corner with a white edge */}
-        <div className="absolute right-0 bottom-0 hidden h-40 w-16 bg-white [clip-path:polygon(100%_0,100%_100%,0_100%)] lg:block" />
-        <div className="absolute right-0 bottom-0 hidden h-36 w-14 bg-[#9fc7a2] [clip-path:polygon(100%_0,100%_100%,0_100%)] lg:block" />
-      </div>
+      {/* The curved photo: under the text on small screens, on the right on large screens */}
+      <HeroArt className="mt-8 ml-auto block w-full max-w-3xl xl:absolute xl:top-0 xl:right-0 xl:z-[1] xl:mt-0 xl:w-[55.08%] xl:max-w-none" />
     </section>
   );
 }

@@ -36,7 +36,7 @@ export default function OfferPopup() {
   return (
     <div
       onClick={() => setIsOpen(false)}
-      className={`fixed inset-0 z-50 grid place-items-center bg-black/60 p-5 ${isLoaded ? "" : "invisible"}`}
+      className={`offer-popup fixed inset-0 z-50 grid place-items-center bg-black/60 p-5 ${isLoaded ? "" : "invisible"}`}
     >
       <div
         role="dialog"
@@ -52,6 +52,7 @@ export default function OfferPopup() {
           loading="eager"
           sizes="(max-width: 712px) 100vw, 672px"
           onLoad={() => setIsLoaded(true)}
+          onError={() => setIsOpen(false)}
           className="h-auto w-full rounded-lg shadow-2xl"
         />
         <button

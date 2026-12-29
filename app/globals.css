@@ -3,7 +3,7 @@
 /* Website colours. Change them here to update every page.
    Use them as classes: bg-brand, text-brand, border-line, ... */
 @theme {
-  --color-brand: #05603e; /* main green: buttons, icons, links */
+  --color-brand: #046833; /* main green: buttons, icons, links */
   --color-brand-dark: #105b49; /* green backgrounds */
   --color-brand-light: #e6f3e6; /* light green icon boxes */
   --color-mist: #f1f7f4; /* light green page banners */
@@ -30,6 +30,14 @@
   }
   h2 {
     font-size: clamp(1.6rem, 3vw, 2.4rem);
+  }
+}
+
+/* Home page, large screens: all sizes grow and shrink with the screen width,
+   so the curves, photos and text always line up. 90rem = the full screen width. */
+@media (min-width: 80rem) {
+  html:has(.home-page) {
+    font-size: calc(100vw / 90);
   }
 }
 
@@ -72,6 +80,33 @@
     padding: 1.5rem;
     background: #fff;
   }
+
+  /* Cards that open smoothly when they are first seen (components/ui/AnimatedCard.jsx) */
+  .open-card {
+    opacity: 0;
+  }
+  .open-card.is-seen {
+    opacity: 1;
+    animation: open-card 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  /* Wait until the offer popup has closed, so visitors do not miss the animation */
+  body:has(.offer-popup) .open-card {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes open-card {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.94);
+  }
+}
+
+/* Always show the cards when JavaScript is turned off */
+@media (scripting: none) {
+  .open-card {
+    opacity: 1 !important;
+  }
 }
 
 /* Accessibility: visible keyboard focus and reduced motion */
@@ -82,6 +117,7 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

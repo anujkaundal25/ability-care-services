@@ -7,10 +7,16 @@ import { useState } from "react";
 import { FaPhoneAlt } from "react-icons/fa";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import Button from "@/components/ui/Button";
-import { headerMenu, services, site } from "@/data/site";
+import { headerMenu, resourceLinks, services, site } from "@/data/site";
 
 // On large screens "Contact Us" is the green button, so it is not repeated in the menu
 const desktopMenu = headerMenu.filter((item) => item.label !== "Contact Us");
+
+// These menu items open a list
+const menuLists = {
+  Services: services.map((service) => ({ label: service.title })),
+  Resources: resourceLinks,
+};
 
 export default function Header() {
   const currentPath = usePathname();
@@ -18,7 +24,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white">
-      <div className="home-wrap flex h-20 items-center justify-between gap-5">
+      <div className="home-wrap flex h-20 items-center justify-between gap-4 xl:h-[4.85rem]">
         {/* Logo */}
         <Link href="/" className="shrink-0">
           <Image
@@ -27,13 +33,13 @@ export default function Header() {
             width={435}
             height={75}
             priority
-            className="h-auto w-44 sm:w-64"
+            className="h-auto w-44 sm:w-64 xl:w-[17.3rem]"
           />
         </Link>
 
         {/* Desktop menu */}
-        <nav aria-label="Main" className="ml-auto hidden xl:block">
-          <ul className="flex items-center gap-5 text-[15px] font-medium">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-[1.7rem] text-[1.02rem] font-medium">
             {desktopMenu.map((item) => (
               <DesktopItem
                 key={item.label}
@@ -44,19 +50,19 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 xl:gap-[1rem]">
           {/* Phone number */}
           <a
             href={`tel:${site.phone}`}
             aria-label={`Call ${site.phone}`}
-            className="flex items-center gap-2 font-medium whitespace-nowrap"
+            className="flex items-center gap-2 font-semibold whitespace-nowrap text-brand sm:rounded-xl sm:border sm:border-brand/40 sm:px-4 sm:py-2 xl:text-[1.08rem]"
           >
             <FaPhoneAlt className="text-lg text-brand" />
             <span className="hidden sm:inline">{site.phone}</span>
           </a>
 
           <div className="hidden md:block">
-            <Button href="/#contact" className="px-5! py-1.5! whitespace-nowrap">
+            <Button href="/#contact" className="rounded-xl! px-5! py-1.5! whitespace-nowrap">
               Contact Us
             </Button>
           </div>
@@ -85,6 +91,15 @@ export default function Header() {
             {headerMenu.map((item) => (
               <li key={item.label} className="border-b border-line last:border-0">
                 <MenuText item={item} onClick={() => setIsMenuOpen(false)} className="block py-3" />
+                {menuLists[item.label] && (
+                  <ul className="pb-3 pl-4 font-medium">
+                    {menuLists[item.label].map((link) => (
+                      <li key={link.label}>
+                        <MenuText item={link} onClick={() => setIsMenuOpen(false)} className="block py-1.5" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -113,22 +128,29 @@ function MenuText({ item, onClick, className, children }) {
   );
 }
 
-// One item in the desktop menu. "Services" also opens a list when the mouse is over it.
+// One item in the desktop menu. Some items open a list with the mouse or the keyboard.
 function DesktopItem({ item, isCurrent }) {
-  const hasServiceList = item.label === "Services";
+  const list = menuLists[item.label];
   const color = isCurrent ? "border-brand text-brand" : "border-transparent";
 
   return (
     <li className="group relative cursor-default whitespace-nowrap">
-      <MenuText item={item} className={`flex items-center gap-1 border-b-2 pt-2 pb-1.5 ${color}`}>
-        {hasServiceList && <FiChevronDown aria-hidden="true" />}
-      </MenuText>
+      {list ? (
+        <button type="button" aria-haspopup="true" className="flex items-center gap-1.5 pt-2 pb-2">
+          {item.label} <FiChevronDown aria-hidden="true" />
+        </button>
+      ) : (
+        <MenuText item={item} className={`block border-b-[3px] pt-2 pb-1.5 ${color}`} />
+      )}
 
-      {hasServiceList && (
-        <ul className="invisible absolute top-full left-0 w-56 rounded-lg bg-white p-2 opacity-0 shadow-xl transition-opacity group-hover:visible group-hover:opacity-100">
-          {services.map((service) => (
-            <li key={service.title} className="px-4 py-2">
-              {service.title}
+      {list && (
+        <ul className="invisible absolute top-full left-0 w-56 rounded-lg bg-white p-2 opacity-0 shadow-xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+          {list.map((link) => (
+            <li key={link.label}>
+              <MenuText
+                item={link}
+                className={`block rounded px-4 py-2 ${link.href ? "hover:bg-brand-light hover:text-brand" : ""}`}
+              />
             </li>
           ))}
         </ul>

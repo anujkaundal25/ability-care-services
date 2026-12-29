@@ -1,22 +1,27 @@
-import { TbCalendarHeart, TbClipboardCheck, TbUserPlus } from "react-icons/tb";
+import { FaCalendarAlt, FaEnvelopeOpenText } from "react-icons/fa";
+import AnimatedCard from "@/components/ui/AnimatedCard";
+import SurveyIcon from "@/components/ui/SurveyIcon";
 import { site } from "@/data/site";
 
 // These forms are on the current Ability Care website
 const actions = [
   {
-    text: "Set an Appointment",
+    smallText: "Set an",
+    bigText: "Appointment",
     href: `${site.url}/home-health-care-set-an-appointment`,
-    Icon: TbCalendarHeart,
+    Icon: FaCalendarAlt,
   },
   {
-    text: "Client Satisfaction Survey",
+    smallText: "Client Satisfaction",
+    bigText: "Survey",
     href: `${site.url}/home-health-care-client-satisfaction-survey`,
-    Icon: TbClipboardCheck,
+    Icon: SurveyIcon,
   },
   {
-    text: "Submit your Referrals",
+    smallText: "Submit your",
+    bigText: "Referrals",
     href: `${site.url}/home-health-care-submit-your-referrals`,
-    Icon: TbUserPlus,
+    Icon: FaEnvelopeOpenText,
   },
 ];
 
@@ -24,18 +29,28 @@ export default function QuickActions() {
   return (
     <section className="bg-white py-7">
       <ul className="home-wrap grid gap-5 md:grid-cols-3 md:gap-0 md:divide-x-2 md:divide-line">
-        {actions.map(({ text, href, Icon }) => (
-          <li key={text} className="flex md:justify-center">
+        {actions.map(({ smallText, bigText, href, Icon }, index) => (
+          <AnimatedCard key={bigText} index={index} className="flex md:justify-center">
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 text-lg hover:text-brand hover:underline xl:text-xl"
+              className="group flex items-center gap-4 text-lg leading-tight transition duration-300 ease-out hover:-translate-y-1 hover:text-brand xl:text-xl"
             >
-              <Icon className="shrink-0 text-5xl text-brand" strokeWidth={1.5} aria-hidden="true" />
-              {text}
+              <Icon
+                className="shrink-0 text-[2.75rem] text-brand transition duration-300 ease-out group-hover:scale-115 group-hover:-rotate-6"
+                aria-hidden="true"
+              />
+              <span>
+                {smallText}{" "}
+                <strong className="block text-xl font-bold text-brand uppercase xl:text-2xl">
+                  {bigText}
+                  {/* Green line that grows from the left on hover */}
+                  <span className="block h-0.5 origin-left scale-x-0 bg-brand transition duration-300 ease-out group-hover:scale-x-100" />
+                </strong>
+              </span>
             </a>
-          </li>
+          </AnimatedCard>
         ))}
       </ul>
     </section>
