@@ -62,8 +62,8 @@ export default function AboutUsPage() {
 
 function WhoWeAre() {
   return (
-    <section className="about-wrap grid gap-8 py-12 lg:grid-cols-[24rem_1fr] lg:gap-0 lg:pt-10 lg:pb-14">
-      <div className="lg:border-r lg:border-[#cfdcc4]">
+    <section className="about-wrap grid gap-8 py-12 xl:grid-cols-[24rem_1fr] xl:gap-0 xl:pt-10 xl:pb-14">
+      <div className="xl:border-r xl:border-[#cfdcc4]">
         <p className="about-label flex items-center gap-4">
           <span className="h-0.5 w-11 bg-brand" />
           Our Story
@@ -75,9 +75,10 @@ function WhoWeAre() {
         </p>
       </div>
 
-      <div className="lg:pl-16">
-        <p className="text-[1.55rem] leading-[1.3] font-bold tracking-[-0.01em] text-brand lg:text-[1.7rem]">
-          We have an enduring dedication to provide the highest standard of care to our clients and their families.
+      <div className="xl:pl-16">
+        <p className="text-[1.55rem] leading-[1.3] font-bold tracking-[-0.01em] text-brand xl:text-[1.62rem]">
+          We have an enduring dedication to provide the <br className="hidden xl:block" />
+          highest standard of care to our clients and their families.
         </p>
         <div className="mt-4 grid gap-5 text-[1.05rem] leading-[1.5rem] sm:grid-cols-2 sm:gap-10">
           <p>
@@ -99,19 +100,19 @@ function Mission() {
     <section className="relative">
       <MissionShape />
 
-      <div className="about-wrap relative pt-12 pb-12 max-lg:rounded-[2.5rem] max-lg:bg-linear-to-br max-lg:from-[#14703f] max-lg:to-[#04502d] lg:pt-[2.9rem] lg:pb-[2.6rem]">
+      <div className="about-wrap relative pt-12 pb-12 max-xl:rounded-[2.5rem] max-xl:bg-linear-to-br max-xl:from-[#14703f] max-xl:to-[#04502d] xl:pt-[2.9rem] xl:pb-[2.6rem]">
         <TbTargetArrow
-          className="absolute top-6 right-6 text-[5rem] text-white/12 lg:top-[1.4rem] lg:right-5 lg:text-[8.6rem]"
+          className="absolute top-6 right-6 text-[5rem] text-white/12 xl:top-[1.4rem] xl:right-5 xl:text-[8.6rem]"
           strokeWidth={1.5}
           aria-hidden="true"
         />
 
-        <div className="grid gap-4 text-white lg:grid-cols-[24.7rem_1fr] lg:items-center lg:pl-[3.5rem]">
+        <div className="grid gap-4 text-white xl:grid-cols-[24.7rem_1fr] xl:items-center xl:pl-[3.5rem]">
           <div>
             <p className="about-label text-white!">What Drives Us</p>
             <h2 className="about-title text-white!">Our Mission</h2>
           </div>
-          <p className="max-w-[27rem] text-[1.05rem] leading-[1.5rem] lg:border-l lg:border-white/50 lg:py-1 lg:pl-[2.4rem]">
+          <p className="max-w-[27rem] text-[1.05rem] leading-[1.5rem] xl:border-l xl:border-white/50 xl:py-1 xl:pl-[2.4rem]">
             Three core commitments that guide every visit, every care plan, and every relationship we build.
           </p>
         </div>
@@ -137,7 +138,7 @@ function MissionShape() {
       viewBox="0 0 1490 400"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block"
+      className="pointer-events-none absolute inset-0 hidden size-full overflow-visible xl:block"
     >
       <defs>
         <linearGradient id="mission-green" x1="0" y1="0" x2="0.7" y2="1">
@@ -146,7 +147,7 @@ function MissionShape() {
           <stop offset="1" stopColor="#04552f" />
         </linearGradient>
       </defs>
-      <path d="M0 12 C40 20 80 40 110 60 V390 C60 392 25 402 0 416 Z" fill="#e4efe1" />
+      <path d="M0 12 C40 20 80 40 110 60 V372 C75 388 30 398 0 416 Z" fill="#e4efe1" />
       <path
         d="M190 3 C300 3 500 10 760 10 C1000 10 1100 0 1330 0 C1410 0 1460 40 1490 75 V380 C1450 392 1420 396 1370 397 C1000 399 500 401 230 398 C100 396 0 350 0 265 C0 230 45 130 70 65 C90 20 130 3 190 3 Z"
         fill="url(#mission-green)"
@@ -158,8 +159,8 @@ function MissionShape() {
 
 function Team() {
   return (
-    <section className="about-wrap grid gap-8 py-12 lg:grid-cols-[27rem_1fr] lg:gap-0 lg:pt-12 lg:pb-9">
-      <div className="lg:self-center lg:border-r lg:border-[#cfdcc4] lg:pr-10">
+    <section className="about-wrap grid gap-8 py-12 xl:grid-cols-[27rem_1fr] xl:gap-0 xl:pt-12 xl:pb-9">
+      <div className="xl:self-center xl:border-r xl:border-[#cfdcc4] xl:pr-10">
         <p className="about-label flex items-center gap-3">
           <span className="h-0.5 w-7 bg-brand" />
           Trusted Professionals
@@ -174,14 +175,14 @@ function Team() {
         </Button>
       </div>
 
-      <ul className="grid gap-5 sm:grid-cols-2 lg:gap-8 lg:pl-10">
+      <ul className="grid gap-5 sm:grid-cols-2 xl:gap-8 xl:pl-10">
         {teamPhases.map(({ phase, title, points, Icon }) => (
           <li key={phase} className="rounded-[1.6rem] bg-linear-to-br from-[#f0f6ee] to-[#e6f0e6] p-6">
-            <div className="flex items-center gap-4">
-              <Icon className="shrink-0 text-[3.6rem] text-[#3a982b]" strokeWidth={1.6} aria-hidden="true" />
+            <div className="flex items-center gap-3">
+              <Icon className="shrink-0 text-[3.4rem] text-[#3a982b]" strokeWidth={1.6} aria-hidden="true" />
               <div>
                 <p className="about-label inline-block rounded-md bg-white/70 px-1.5 text-[0.82rem]!">{phase}</p>
-                <h3 className="mt-1 text-[1.3rem] leading-tight font-bold">{title}</h3>
+                <h3 className="mt-1 text-[1.22rem] leading-tight font-bold xl:whitespace-nowrap">{title}</h3>
               </div>
             </div>
             <ul className="mt-4 space-y-2.5 text-[1.05rem] leading-[1.35rem] sm:pl-6">
@@ -207,14 +208,14 @@ function Services() {
         viewBox="0 0 1490 125"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none block h-10 w-full overflow-visible lg:h-[7.500rem]"
+        className="pointer-events-none block h-10 w-full overflow-visible xl:h-[7.5rem]"
       >
         <path d="M0 4 C70 -8 110 28 200 40 L60 125 H0 Z" fill="#dfe8bd" />
         <path d="M0 125 C45 62 100 36 210 38 C600 44 950 42 1340 38 C1400 36 1420 24 1490 22 V126 H0 Z" fill="#e8f1e7" />
       </svg>
 
       <div className="bg-[#e8f1e7]">
-        <div className="about-wrap relative pt-4 pb-8 lg:-mt-[5.400rem] lg:pt-0 lg:pb-6">
+        <div className="about-wrap relative pt-4 pb-8 xl:-mt-[3.4rem] xl:pt-0 xl:pb-6">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <p className="about-label">Comprehensive Care</p>
@@ -223,14 +224,14 @@ function Services() {
                 We aim to promote independence and a high quality of life for those in our care.
               </p>
             </div>
-            <Button href="/services" className="lg:mt-6">
+            <Button href="/services" className="xl:mt-6">
               See Our Services <FiArrowRight className="text-xl" />
             </Button>
           </div>
 
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:-mx-4 lg:grid-cols-5">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:-mx-4 xl:grid-cols-5">
             {services.map(({ title, text, Icon }) => (
-              <li key={title} className="rounded-[1.3rem] bg-[#fdfdfb] px-6 py-4 max-lg:sm:last:odd:col-span-2">
+              <li key={title} className="rounded-[1.3rem] bg-[#fdfdfb] px-6 py-4 max-xl:sm:last:odd:col-span-2">
                 <Icon className="-ml-1 text-[3.2rem] text-[#3a982b]" strokeWidth={1.7} aria-hidden="true" />
                 <h3 className="mt-1 text-[1.22rem] leading-[1.45rem] font-bold">{title}</h3>
                 <p className="mt-2 text-[1rem] leading-[1.25rem]">{text}</p>

@@ -1,15 +1,16 @@
 import { FiArrowRight } from "react-icons/fi";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import { TbCirclePlus, TbHeart, TbShieldCheck } from "react-icons/tb";
+import { LuShieldCheck } from "react-icons/lu";
+import { TbCirclePlus, TbHeart } from "react-icons/tb";
 import Button from "@/components/ui/Button";
 
 export default function AboutHero() {
   return (
-    <section className="relative overflow-hidden lg:min-h-[31.9rem]">
+    <section className="relative overflow-hidden xl:min-h-[31.9rem]">
       <Waves />
 
-      <div className="about-wrap relative grid items-center gap-8 pt-10 pb-28 lg:grid-cols-[1fr_36.6rem] lg:gap-0 lg:pt-0 lg:pb-0">
-        <div className="lg:pt-[3.4rem] lg:pb-16">
+      <div className="about-wrap relative grid items-center gap-8 pt-10 pb-28 xl:grid-cols-[1fr_36.6rem] xl:gap-0 xl:pt-0 xl:pb-0">
+        <div className="xl:pt-[2.6rem] xl:pb-16">
           <p className="about-label">About Ability Care Services, Inc.</p>
           <h1 className="mt-3 font-bold text-[#2b3036]">
             <span className="block text-[min(8.4vw,3.25rem)] leading-[1.1]">Finding the “ability” in</span>{" "}
@@ -48,7 +49,7 @@ function Waves() {
       viewBox="0 0 1490 528"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full lg:h-full"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full xl:h-full"
     >
       <defs>
         <linearGradient id="about-pale" x1="1" y1="0" x2="0" y2="1">
@@ -72,7 +73,7 @@ function Waves() {
 
 // Labels around the house. "place" is the position inside the picture.
 const labels = [
-  { line1: "Home Health", line2: "Care", Icon: TbShieldCheck, place: "left-[34%] top-[4%]" },
+  { line1: "Home Health", line2: "Care", Icon: LuShieldCheck, place: "left-[34%] top-[4%]" },
   { line1: "Independence", line2: "Support", Icon: TbHeart, place: "right-[1%] top-[31%]" },
   { line1: "Compassionate", line2: "Team", Icon: HiOutlineUserGroup, place: "right-[5%] top-[77%]" },
   { line1: "Personalized", line2: "Care", Icon: TbCirclePlus, place: "left-[1%] top-[40%]", isTall: true },
