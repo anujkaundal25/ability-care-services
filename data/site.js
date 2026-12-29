@@ -37,7 +37,7 @@ export const shortMission =
 // To turn one into a link later, add its page, e.g. { label: "Careers", href: "/careers" }
 export const headerMenu = [
   { label: "Home" },
-  { label: "About Us" },
+  { label: "About Us", href: "/home-health-care-about-us" },
   { label: "Services" }, // opens the list of services
   { label: "Careers" },
   { label: "Enrollment" },
@@ -48,7 +48,7 @@ export const headerMenu = [
 // Footer columns. "/#about" means: the section with id="about" on the home page.
 export const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/home-health-care-about-us" },
   { label: "Services", href: "/#services" },
   { label: "Careers", href: "/careers" },
   { label: "Enrollment", href: "#home-health-care-enrollment" },

@@ -85,6 +85,7 @@ function Card({ index, service, isChosen, onChoose }) {
   const { title, text } = service;
   const look = looks[title] ?? looks["Skilled Nursing"];
   const Icon = look.Icon ?? service.Icon;
+  const isTinted = index % 2 === 1; // every 2nd card has a light green background
   const [firstWord, ...otherWords] = title.split(" ");
   // The arrow button. On hover a second colour (before:) fills it from left to right.
   const arrow =
@@ -96,14 +97,14 @@ function Card({ index, service, isChosen, onChoose }) {
       className={`group relative flex min-h-[20.7rem] flex-col items-center rounded-[1.75rem] px-3 pt-5 pb-5 text-center transition-[background-color,color,flex-grow,scale,box-shadow] duration-300 hover:scale-y-105 max-md:last:odd:col-span-2 md:col-span-2 md:nth-[n+4]:col-span-3 xl:basis-0 ${
         isChosen
           ? "bg-[#06642f] text-white shadow-[0_0.6rem_1.4rem_-0.4rem_rgb(6_100_47/0.5)] xl:-my-1 xl:grow-[1.25]"
-          : "bg-white shadow-[0_0.2rem_0.9rem_rgb(16_91_73/0.14)] hover:shadow-[0_0.4rem_1.4rem_rgb(16_91_73/0.24)] xl:grow"
+          : `${isTinted ? "bg-[#d9f0cf]" : "bg-white"} shadow-[0_0.2rem_0.9rem_rgb(16_91_73/0.14)] hover:shadow-[0_0.4rem_1.4rem_rgb(16_91_73/0.24)] xl:grow`
       }`}
     >
       {isChosen && <Sparks />}
 
       <span
         className={`grid size-[5.6rem] shrink-0 place-items-center rounded-full transition-colors duration-300 ${
-          isChosen ? "bg-[#2c8a45] text-white" : look.color
+          isChosen ? "bg-[#2c8a45] text-white" : `${look.color} ${isTinted ? "bg-white!" : ""}`
         }`}
       >
         <Icon className="text-[3.2rem]" aria-hidden="true" />
@@ -137,7 +138,7 @@ function Card({ index, service, isChosen, onChoose }) {
             <FiArrowRight />
           </Link>
         ) : (
-          <span className={`${arrow} bg-[#dff3e0] before:bg-brand group-hover:text-white`}>
+          <span className={`${arrow} ${isTinted ? "bg-white" : "bg-[#dff3e0]"} before:bg-brand group-hover:text-white`}>
             <FiArrowRight aria-hidden="true" />
           </span>
         )}

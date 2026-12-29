@@ -44,7 +44,7 @@ export default function Header() {
               <DesktopItem
                 key={item.label}
                 item={item}
-                isCurrent={item.label === "Home" && currentPath === "/"}
+                isCurrent={currentPath === (item.label === "Home" ? "/" : item.href)}
               />
             ))}
           </ul>
