@@ -1,7 +1,8 @@
+import { redirect } from "next/navigation";
 import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
 import { cprClasses, cprPolicies, cprPrices } from "@/data/cpr";
-import { site } from "@/data/site";
+import { showCprClasses, site } from "@/data/site";
 
 export const metadata = {
   title: "CPR Training",
@@ -10,6 +11,9 @@ export const metadata = {
 
 // The classes, prices and policies are in data/cpr.js
 export default function CprInformationPage() {
+  // While the classes are paused, visitors go to the home page
+  if (!showCprClasses) redirect("/");
+
   return (
     <>
       <PageHero title="CPR Training & Certification Information">

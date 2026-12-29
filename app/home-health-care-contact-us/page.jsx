@@ -1,4 +1,4 @@
-import { FaClock, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
+import { FaClock, FaEnvelope, FaFax, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import Form from "@/components/Form";
 import PageHero from "@/components/ui/PageHero";
 import { site } from "@/data/site";
@@ -13,7 +13,8 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(address)}&out
 
 const contactDetails = [
   { text: address, Icon: FaMapMarkerAlt },
-  { text: `Phone: ${site.phone}. After hours: ${site.afterHoursPhone}`, Icon: FaPhoneAlt },
+  { text: `Phone & After Hours: ${site.phone}`, Icon: FaPhoneAlt },
+  { text: `Fax: ${site.fax}`, Icon: FaFax },
   { text: site.email, Icon: FaEnvelope },
   { text: `${site.weekdayHours}. ${site.weekendHours}`, Icon: FaClock },
 ];

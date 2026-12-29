@@ -25,6 +25,7 @@ export default function AboutUsPage() {
             that there is no better place than home which is why we seek to realize the full potential of care
             our clients are able to receive in this safe and familiar environment.
           </p>
+          <p className="mt-4 font-bold text-brand">Ability Care Services, Inc. is ACHC accredited.</p>
         </div>
         <Photo src="/home/hero/2.webp" alt="Nurse and a senior outdoors" className="min-h-72 rounded-3xl" />
 

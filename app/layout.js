@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import OfferPopup from "@/components/ui/OfferPopup";
+import { showCprClasses } from "@/data/site";
 
 const figtree = Figtree({ subsets: ["latin"], style: ["normal", "italic"] });
 
@@ -11,7 +12,7 @@ export const metadata = {
     default: "Ability Care Services | Home Health Care in Clermont, FL",
     template: "%s | Ability Care Services",
   },
-  description: "Home health, companionship, home care and CPR training in Clermont, Florida.",
+  description: "ACHC accredited home health, companionship and home care in Clermont, Florida.",
 };
 
 // This layout wraps every page: header on top, footer at the bottom
@@ -22,7 +23,8 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
-        <OfferPopup />
+        {/* The offer is a discount on CPR classes */}
+        {showCprClasses && <OfferPopup />}
       </body>
     </html>
   );

@@ -19,12 +19,12 @@ export default function OurServices() {
           </p>
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:-mx-[1.3rem] xl:mt-[1.6rem] xl:grid-cols-6 xl:gap-[1.9rem]">
+        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:-mx-[1.3rem] xl:mt-[1.6rem] xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none xl:gap-[1.9rem]">
           {homeServices.map(({ title, text, Icon }, index) => (
             <AnimatedCard
               key={title}
               index={index}
-              className="group rounded-[1.1rem] border border-[#e3eee8] bg-linear-to-b from-white to-[#f9fcfb] px-3 pt-4 pb-5 text-center shadow-[0_0.35rem_0.7rem_-0.2rem_rgb(20_90_60/0.18)] transition duration-300 ease-out hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/15 xl:h-[14.4rem] xl:px-2 xl:pt-[0.85rem]"
+              className="group max-md:last:odd:col-span-2 rounded-[1.1rem] border border-[#e3eee8] bg-linear-to-b from-white to-[#f9fcfb] px-3 pt-4 pb-5 text-center shadow-[0_0.35rem_0.7rem_-0.2rem_rgb(20_90_60/0.18)] transition duration-300 ease-out hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/15 xl:h-[14.4rem] xl:px-2 xl:pt-[0.85rem]"
             >
               <span className="mx-auto grid h-[4.7rem] w-[5.2rem] place-items-center rounded-[48%_52%_50%_50%/55%_50%_50%_45%] bg-linear-to-br from-[#eff9db] to-[#d5eeb4] text-brand">
                 <Icon className="text-[2.6rem]" strokeWidth={2} aria-hidden="true" />

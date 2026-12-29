@@ -4,11 +4,17 @@ import { LuHeartPulse, LuMessageCircleMore, LuStethoscope } from "react-icons/lu
 import { TbBarbell, TbHome, TbNurse, TbRun, TbStretching } from "react-icons/tb";
 import HomeHeartIcon from "@/components/ui/HomeHeartIcon";
 
+// AHA, BLS and CPR classes are paused. Change this to true to bring back the CPR page,
+// its links, the CPR card on the home page and the class offer popup.
+export const showCprClasses = false;
+
+export const accreditation = "ACHC Accredited";
+
 // Contact details
 export const site = {
   url: "https://abilitycareservices.com",
-  phone: "352-227-1411",
-  afterHoursPhone: "407-729-8600",
+  phone: "352-227-1411", // also the after hours number
+  fax: "352-988-6464",
   email: "administrator@abilitycareservices.com",
   addressLine1: "635 W. Highway 50, Suite E",
   addressLine2: "Clermont, FL 34711",
@@ -48,7 +54,7 @@ export const quickLinks = [
 // Also used in the "Resources" list in the header
 export const resourceLinks = [
   { label: "CEU Choice website", href: "http://www.ceuchoice.com/" },
-  { label: "CPR Info", href: "/cpr-information" },
+  ...(showCprClasses ? [{ label: "CPR Info", href: "/cpr-information" }] : []),
   { label: "Client Survey", href: `${site.url}/home-health-care-client-satisfaction-survey` },
   { label: "Referrals", href: `${site.url}/home-health-care-submit-your-referrals` },
 ];
@@ -67,7 +73,9 @@ export const homeServices = [
   { title: "Occupational Therapy", text: "Build independence in everyday activities.", Icon: TbStretching },
   { title: "Speech Therapy", text: "Support for speech, language, and communication.", Icon: LuMessageCircleMore },
   { title: "Home Health Aide", text: "Assistance with personal care and daily needs.", Icon: HomeHeartIcon },
-  { title: "CPR Training", text: "CPR certification and life-saving skills training.", Icon: LuHeartPulse },
+  ...(showCprClasses
+    ? [{ title: "CPR Training", text: "CPR certification and life-saving skills training.", Icon: LuHeartPulse }]
+    : []),
 ];
 
 // Used on the Services page, the header dropdown and the footer
