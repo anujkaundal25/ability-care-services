@@ -21,6 +21,12 @@
     color: var(--color-ink);
     background: #fff;
   }
+  /* Hand cursor on every link and button */
+  a[href],
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
   h1,
   h2,
   h3 {
@@ -114,12 +120,36 @@
   body:has(.offer-popup) .open-card {
     animation-play-state: paused;
   }
+
+  /* Staff badge that swings left and right from its top, and pauses under the mouse */
+  .badge-swing {
+    --swing: 1.5deg;
+    transform-origin: top center;
+    animation: badge-swing 2.5s ease-in-out infinite alternate;
+  }
+  .badge-swing:hover {
+    animation-play-state: paused;
+  }
+  @media (min-width: 64rem) {
+    .badge-swing {
+      --swing: 4deg;
+    }
+  }
 }
 
 @keyframes open-card {
   from {
     opacity: 0;
     transform: translateY(2rem) scale(0.94);
+  }
+}
+
+@keyframes badge-swing {
+  from {
+    transform: rotate(var(--swing));
+  }
+  to {
+    transform: rotate(calc(var(--swing) * -1));
   }
 }
 

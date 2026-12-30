@@ -39,7 +39,7 @@ export const headerMenu = [
   { label: "Home" },
   { label: "About Us", href: "/about-us" },
   { label: "Services" }, // opens the list of services
-  { label: "Careers" },
+  { label: "Careers", href: "/careers" },
   { label: "Enrollment" },
   { label: "Resources" }, // opens the list of resource links
   { label: "Contact Us" }, // on large screens this is the green button

@@ -5,7 +5,12 @@ import HouseHeart from "@/components/ui/HouseHeart";
 import { site } from "@/data/site";
 
 // Green "contact us" banner with a wavy top. Inner pages use it too, with their own title.
-export default function CallToAction({ title = "Let Us Help You Feel at Home.", Icon = HouseHeart, className = "" }) {
+export default function CallToAction({
+  title = "Let Us Help You Feel at Home.",
+  text = "Get the quality care and support you or your loved one deserves.",
+  Icon = HouseHeart,
+  className = "",
+}) {
   return (
     <section className={`relative text-white ${className}`}>
       {/* Wavy top edge */}
@@ -34,7 +39,7 @@ export default function CallToAction({ title = "Let Us Help You Feel at Home.", 
           <Icon className="hidden shrink-0 text-[5.2rem] xl:block" />
           <div className="xl:ml-[2.2rem] xl:border-l xl:border-white/70 xl:py-[0.2rem] xl:pr-6 xl:pl-[2.6rem]">
             <h2 className="text-[1.8rem] leading-tight font-semibold xl:text-[2.05rem]">{title}</h2>
-            <p className="mt-0.5 text-[1.08rem] xl:text-[1.04rem]">Get the quality care and support you or your loved one deserves.</p>
+            <p className="mt-0.5 text-[1.08rem] xl:text-[1.04rem]">{text}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-x-[2.2rem] gap-y-3 xl:ml-auto xl:flex-nowrap">
             <Button href="/#contact" variant="white" className="whitespace-nowrap">

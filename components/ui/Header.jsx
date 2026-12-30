@@ -87,7 +87,7 @@ export default function Header() {
           aria-label="Mobile"
           className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white shadow-lg xl:hidden"
         >
-          <ul className="home-wrap pb-4 font-semibold">
+          <ul className="home-wrap cursor-pointer pb-4 font-semibold">
             {headerMenu.map((item) => (
               <li key={item.label} className="border-b border-line last:border-0">
                 <MenuText item={item} onClick={() => setIsMenuOpen(false)} className="block py-3" />
@@ -134,7 +134,7 @@ function DesktopItem({ item, isCurrent }) {
   const color = isCurrent ? "border-brand text-brand" : "border-transparent";
 
   return (
-    <li className="group relative cursor-default whitespace-nowrap">
+    <li className="group relative cursor-pointer whitespace-nowrap">
       {list ? (
         <button type="button" aria-haspopup="true" className="flex items-center gap-1.5 pt-2 pb-2">
           {item.label} <FiChevronDown aria-hidden="true" />
