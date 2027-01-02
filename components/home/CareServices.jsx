@@ -5,7 +5,7 @@ import { useState } from "react";
 import { FaRunning } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
 import AnimatedCard from "@/components/ui/AnimatedCard";
-import { homeServices } from "@/data/site";
+import { homeServices, services } from "@/data/site";
 
 // Icon colours of each card. "Icon" replaces the icon from data/site.js.
 const looks = {
@@ -83,6 +83,7 @@ export default function CareServices() {
 
 function Card({ index, service, isChosen, onChoose }) {
   const { title, text } = service;
+  const slug = services.find((item) => item.title === title)?.slug;
   const look = looks[title] ?? looks["Skilled Nursing"];
   const Icon = look.Icon ?? service.Icon;
   const isTinted = index % 2 === 1; // every 2nd card has a light green background
@@ -131,8 +132,8 @@ function Card({ index, service, isChosen, onChoose }) {
       <div className="mt-auto pt-3">
         {isChosen ? (
           <Link
-            href="/contact-us"
-            aria-label={`Contact us about ${title}`}
+            href={slug ? `/services/${slug}` : "/contact-us"}
+            aria-label={`${slug ? "Learn more" : "Contact us"} about ${title}`}
             className={`${arrow} z-10 bg-white text-ink before:bg-[#ffc81f] focus-visible:outline-white`}
           >
             <FiArrowRight />

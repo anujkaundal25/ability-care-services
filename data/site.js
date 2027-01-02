@@ -41,8 +41,8 @@ export const headerMenu = [
   { label: "About Us", href: "/about-us" },
   { label: "Services" }, // opens the list of services
   { label: "Careers", href: "/careers" },
-  { label: "Enrollment" },
-  { label: "Resources" }, // opens the list of resource links
+  { label: "Enrollment", href: "/enrollment" },
+  { label: "Resources", href: "/resources" },
   { label: "Contact Us" }, // on large screens this is the green button
 ];
 
@@ -53,13 +53,7 @@ export const quickLinks = [
   { label: "Services", href: "/#services" },
   { label: "Careers", href: "/careers" },
   { label: "Enrollment", href: "/enrollment" },
-];
-
-// Also used in the "Resources" list in the header
-export const resourceLinks = [
   ...(showCprClasses ? [{ label: "CPR Info", href: "/cpr-information" }] : []),
-  { label: "Client Survey", href: `${site.url}/home-health-care-client-satisfaction-survey` },
-  { label: "Referrals", href: `${site.url}/home-health-care-submit-your-referrals` },
 ];
 
 // Social media pages. Add the page address in "href" to turn the icon into a link.
@@ -81,34 +75,40 @@ export const homeServices = [
     : []),
 ];
 
-// Used on the Services page, the header dropdown and the footer
+// Used on the Services pages, the header dropdown and the footer.
+// "slug" is the page address, e.g. /services/skilled-nursing. The text of each page is in data/services.js.
 export const services = [
   {
     title: "Skilled Nursing",
+    slug: "skilled-nursing",
     text: "Nursing care provided in the home.",
     image: "/home/hero/5.webp",
     Icon: TbNurse,
   },
   {
     title: "Physical Therapy",
+    slug: "physical-therapy",
     text: "Therapy focused on movement, strength and mobility.",
     image: "/home/hero/2.webp",
     Icon: TbBarbell,
   },
   {
     title: "Occupational Therapy",
+    slug: "occupational-therapy",
     text: "Therapy that supports everyday activities.",
     image: "/home/hero/1.webp",
     Icon: TbRun,
   },
   {
     title: "Speech Therapy",
+    slug: "speech-therapy",
     text: "Therapy that supports speech and communication.",
     image: "/home/hero/3.webp",
     Icon: LuMessageCircleMore,
   },
   {
     title: "Home Health Aide",
+    slug: "home-health-aide",
     text: "Help with personal care and daily needs at home.",
     image: "/home/hero/4.webp",
     Icon: TbHome,

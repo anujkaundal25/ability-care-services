@@ -35,14 +35,16 @@ export const resources = [
     text: "Information on mesothelioma.",
     href: "https://www.pleuralmesothelioma.com/cancer/",
   },
+];
+
+// Weekly forms for employees, shown in their own box on the Resources page
+export const employeeForms = [
   {
     title: "Employee Weekly Form – Hernando, Lake, & Sumter",
-    text: "For employees.",
     href: "https://abilitycareservices.com/weekly-form",
   },
   {
     title: "Employee Weekly Form – Citrus",
-    text: "For employees.",
     href: "https://abilitycareservices.com/citrus-weekly-form",
   },
 ];

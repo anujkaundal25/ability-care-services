@@ -2,11 +2,11 @@ import Image from "next/image";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaMapMarkerAlt, FaPhoneAlt, FaRegClock } from "react-icons/fa";
 import { TbRosetteDiscountCheck } from "react-icons/tb";
 import AnimatedCard from "@/components/ui/AnimatedCard";
-import { credentials, quickLinks, resourceLinks, services, showHours, site, socialLinks } from "@/data/site";
+import { credentials, quickLinks, services, showHours, site, socialLinks } from "@/data/site";
 
 const serviceLinks = services.map((service) => ({
   label: service.title,
-  href: "/#services",
+  href: `/services/${service.slug}`,
 }));
 
 const socialIcons = [
@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer className="bg-white">
       <div className="home-wrap pt-8 pb-3 xl:max-w-[84.5rem] xl:pt-[1.8rem]">
-        <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-[minmax(16rem,19.6rem)_11.2rem_12rem_minmax(14rem,1fr)_21.4rem] xl:gap-0 xl:[&>*:nth-child(2)]:pl-[3.3rem] xl:[&>*:nth-child(2)]:-mr-[3.3rem] xl:[&>*:nth-child(3)]:ml-[3.3rem] xl:[&>*:nth-child(4)]:ml-[3.3rem]">
+        <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-[19.6rem_1fr_1.2fr_21.4rem] xl:gap-0 xl:[&>*:nth-child(2)]:pl-[5rem] xl:[&>*:nth-child(3)]:pl-[3rem]">
           {/* Logo and tagline */}
           <div className="border-line xl:border-r">
             <Image
@@ -50,7 +50,6 @@ export default function Footer() {
           </div>
 
           <FooterColumn title="Quick Links" links={quickLinks} />
-          <FooterColumn title="Resources" links={resourceLinks} />
           <FooterColumn title="Our Services" links={serviceLinks} />
 
           {/* Contact information */}
