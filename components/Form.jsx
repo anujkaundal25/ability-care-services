@@ -10,12 +10,20 @@ import { site } from "@/data/site";
  * fields:  list of inputs, e.g. { label: "Email", type: "email", optional: true }
  *          use type "textarea" for a large text box
  *          use type "select" with options: ["A", "B"] for a dropdown list
+ *          "placeholder" and "icon" are optional, e.g. icon: <FaPhoneAlt />
  * successMessage: shown after the form is sent
+ * buttonText, buttonClass: text and look of the button
  *
  * Set NEXT_PUBLIC_FORM_ENDPOINT to send the form to a form service.
  * Without it, the form opens an email draft instead.
  */
-export default function Form({ subject, fields, successMessage = "Thank you. Your details were sent." }) {
+export default function Form({
+  subject,
+  fields,
+  successMessage = "Thank you. Your details were sent.",
+  buttonText = "Submit",
+  buttonClass = "rounded-lg bg-brand py-3 hover:bg-brand-dark",
+}) {
   const [message, setMessage] = useState("");
 
   async function handleSubmit(event) {
@@ -54,8 +62,10 @@ export default function Form({ subject, fields, successMessage = "Thank you. You
         <FormField key={field.label} {...field} />
       ))}
 
-      <button className="cursor-pointer rounded-lg bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark sm:col-span-2">
-        Submit
+      <button
+        className={`flex cursor-pointer items-center justify-center gap-3 px-6 font-semibold text-white transition sm:col-span-2 ${buttonClass}`}
+      >
+        {buttonText}
       </button>
       <p role="status" className="sm:col-span-2">
         {message}
@@ -64,29 +74,45 @@ export default function Form({ subject, fields, successMessage = "Thank you. You
   );
 }
 
-function FormField({ label, type = "text", optional = false, options = [], autoComplete }) {
+function FormField({ label, type = "text", optional = false, options = [], autoComplete, placeholder, icon }) {
   const isTextarea = type === "textarea";
-  const inputClass = "mt-1 w-full rounded-xl border border-brand/40 bg-white p-3";
+  const inputClass = `w-full rounded-xl border p-3 ${
+    icon ? "border-[#cbd8d6] bg-[#f6f9fb] pl-12 font-normal placeholder:text-ink/65" : "border-brand/40 bg-white"
+  }`;
 
   return (
     <label className={`font-semibold ${isTextarea ? "sm:col-span-2" : ""}`}>
       {label}
       {!optional && <span className="text-red-600"> *</span>}
 
-      {isTextarea ? (
-        <textarea name={label} required={!optional} rows={4} className={inputClass} />
-      ) : type === "select" ? (
-        <select name={label} required={!optional} defaultValue="" className={`${inputClass} h-[3.125rem]`}>
-          <option value="" disabled>
-            Please select
-          </option>
-          {options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-      ) : (
-        <input name={label} type={type} required={!optional} autoComplete={autoComplete} className={inputClass} />
-      )}
+      <span className="relative mt-1 block">
+        {icon && (
+          <span aria-hidden="true" className="absolute top-[0.95rem] left-4 text-xl text-brand">
+            {icon}
+          </span>
+        )}
+        {isTextarea ? (
+          <textarea name={label} required={!optional} rows={4} placeholder={placeholder} className={`block ${inputClass}`} />
+        ) : type === "select" ? (
+          <select name={label} required={!optional} defaultValue="" className={`${inputClass} h-[3.125rem]`}>
+            <option value="" disabled>
+              Please select
+            </option>
+            {options.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            name={label}
+            type={type}
+            required={!optional}
+            autoComplete={autoComplete}
+            placeholder={placeholder}
+            className={inputClass}
+          />
+        )}
+      </span>
     </label>
   );
 }

@@ -34,16 +34,15 @@ export const mission =
 export const shortMission =
   "To provide comprehensive, high-quality home healthcare that radiates hope, dignity, and independence, while upholding the highest standards of care and ethics.";
 
-// Header menu. These are plain names for now, without links.
-// To turn one into a link later, add its page, e.g. { label: "Careers", href: "/careers" }
+// Header menu. An item without "href" shows as plain text. "Services" opens the list of service pages.
 export const headerMenu = [
-  { label: "Home" },
+  { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   { label: "Services" }, // opens the list of services
   { label: "Careers", href: "/careers" },
   { label: "Enrollment", href: "/enrollment" },
   { label: "Resources", href: "/resources" },
-  { label: "Contact Us" }, // on large screens this is the green button
+  { label: "Contact Us", href: "/contact-us" }, // on large screens this is the green button
 ];
 
 // Footer columns. "/#about" means: the section with id="about" on the home page.

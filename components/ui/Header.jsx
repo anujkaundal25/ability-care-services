@@ -61,7 +61,7 @@ export default function Header() {
           </a>
 
           <div className="hidden md:block">
-            <Button href="/#contact" className="rounded-xl! px-5! py-1.5! whitespace-nowrap">
+            <Button href="/contact-us" className="rounded-xl! px-5! py-1.5! whitespace-nowrap">
               Contact Us
             </Button>
           </div>
