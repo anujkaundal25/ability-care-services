@@ -76,7 +76,7 @@ export default function Form({
 
 function FormField({ label, type = "text", optional = false, options = [], autoComplete, placeholder, icon }) {
   const isTextarea = type === "textarea";
-  const inputClass = `w-full rounded-xl border p-3 ${
+  const inputClass = `w-full rounded-xl border p-3 text-ink ${
     icon ? "border-[#cbd8d6] bg-[#f6f9fb] pl-12 font-normal placeholder:text-ink/65" : "border-brand/40 bg-white"
   }`;
 
