@@ -8,7 +8,8 @@ import HomeHeartIcon from "@/components/ui/HomeHeartIcon";
 // its links, the CPR card on the home page and the class offer popup.
 export const showCprClasses = false;
 
-export const accreditation = "ACHC Accredited";
+// Shown as badges on the home page, the About page and in the footer
+export const credentials = ["ACHC Accredited", "Medicare Certified"];
 
 // The opening hours are hidden. Change this to true to show them in the footer and on the Contact page.
 export const showHours = false;
@@ -16,9 +17,9 @@ export const showHours = false;
 // Contact details
 export const site = {
   url: "https://abilitycareservices.com",
-  phone: "352-227-1411", // also the after hours number
+  phone: "352-227-1411", // available 24/7
   fax: "352-988-6464",
-  email: "administrator@abilitycareservices.com",
+  email: "info@abilitycareservices.com",
   addressLine1: "635 W. Highway 50, Suite E",
   addressLine2: "Clermont, FL 34711",
   mapUrl: "https://abilitycareservices.com/home-health-care-our-location",
@@ -56,7 +57,6 @@ export const quickLinks = [
 
 // Also used in the "Resources" list in the header
 export const resourceLinks = [
-  { label: "CEU Choice website", href: "http://www.ceuchoice.com/" },
   ...(showCprClasses ? [{ label: "CPR Info", href: "/cpr-information" }] : []),
   { label: "Client Survey", href: `${site.url}/home-health-care-client-satisfaction-survey` },
   { label: "Referrals", href: `${site.url}/home-health-care-submit-your-referrals` },

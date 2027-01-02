@@ -12,7 +12,7 @@ export const metadata = {
     default: "Ability Care Services | Home Health Care in Clermont, FL",
     template: "%s | Ability Care Services",
   },
-  description: "ACHC accredited home health, companionship and home care in Clermont, Florida.",
+  description: "ACHC accredited and Medicare certified home health agency offering home health, companionship and home care in Clermont, Florida.",
 };
 
 // This layout wraps every page: header on top, footer at the bottom

@@ -13,7 +13,7 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(address)}&out
 
 const contactDetails = [
   { text: address, Icon: FaMapMarkerAlt },
-  { text: `Phone & After Hours: ${site.phone}`, Icon: FaPhoneAlt },
+  { text: `Available 24/7: ${site.phone}`, Icon: FaPhoneAlt },
   { text: `Fax: ${site.fax}`, Icon: FaFax },
   { text: site.email, Icon: FaEnvelope },
   ...(showHours ? [{ text: `${site.weekdayHours}. ${site.weekendHours}`, Icon: FaClock }] : []),

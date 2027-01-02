@@ -4,16 +4,18 @@ import { useState } from "react";
 import { site } from "@/data/site";
 
 /**
- * Contact form used on the Contact Us and Enrollment pages.
+ * Contact form used on the Contact Us, Enrollment and Careers pages.
  *
  * subject: the email subject
  * fields:  list of inputs, e.g. { label: "Email", type: "email", optional: true }
  *          use type "textarea" for a large text box
+ *          use type "select" with options: ["A", "B"] for a dropdown list
+ * successMessage: shown after the form is sent
  *
  * Set NEXT_PUBLIC_FORM_ENDPOINT to send the form to a form service.
  * Without it, the form opens an email draft instead.
  */
-export default function Form({ subject, fields }) {
+export default function Form({ subject, fields, successMessage = "Thank you. Your details were sent." }) {
   const [message, setMessage] = useState("");
 
   async function handleSubmit(event) {
@@ -39,7 +41,7 @@ export default function Form({ subject, fields }) {
       });
       if (!response.ok) throw new Error("Form service returned an error");
 
-      setMessage("Thank you. Your details were sent.");
+      setMessage(successMessage);
       form.reset();
     } catch {
       setMessage(`Sending failed. Please call ${site.phone} or try again.`);
@@ -62,9 +64,9 @@ export default function Form({ subject, fields }) {
   );
 }
 
-function FormField({ label, type = "text", optional = false }) {
+function FormField({ label, type = "text", optional = false, options = [], autoComplete }) {
   const isTextarea = type === "textarea";
-  const inputClass = "mt-1 w-full rounded-xl border border-brand/40 p-3";
+  const inputClass = "mt-1 w-full rounded-xl border border-brand/40 bg-white p-3";
 
   return (
     <label className={`font-semibold ${isTextarea ? "sm:col-span-2" : ""}`}>
@@ -73,8 +75,17 @@ function FormField({ label, type = "text", optional = false }) {
 
       {isTextarea ? (
         <textarea name={label} required={!optional} rows={4} className={inputClass} />
+      ) : type === "select" ? (
+        <select name={label} required={!optional} defaultValue="" className={`${inputClass} h-[3.125rem]`}>
+          <option value="" disabled>
+            Please select
+          </option>
+          {options.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
       ) : (
-        <input name={label} type={type} required={!optional} className={inputClass} />
+        <input name={label} type={type} required={!optional} autoComplete={autoComplete} className={inputClass} />
       )}
     </label>
   );

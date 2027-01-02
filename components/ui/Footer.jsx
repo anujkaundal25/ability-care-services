@@ -2,7 +2,7 @@ import Image from "next/image";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaMapMarkerAlt, FaPhoneAlt, FaRegClock } from "react-icons/fa";
 import { TbRosetteDiscountCheck } from "react-icons/tb";
 import AnimatedCard from "@/components/ui/AnimatedCard";
-import { accreditation, quickLinks, resourceLinks, services, showHours, site, socialLinks } from "@/data/site";
+import { credentials, quickLinks, resourceLinks, services, showHours, site, socialLinks } from "@/data/site";
 
 const serviceLinks = services.map((service) => ({
   label: service.title,
@@ -34,10 +34,14 @@ export default function Footer() {
             <p className="mt-4 max-w-64">
               Quality health care solutions for people who wish to stay at home.
             </p>
-            <p className="mt-3 flex items-center gap-2 font-semibold text-brand">
-              <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
-              {accreditation}
-            </p>
+            <ul className="mt-3 space-y-1 font-semibold text-brand">
+              {credentials.map((credential) => (
+                <li key={credential} className="flex items-center gap-2">
+                  <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
+                  {credential}
+                </li>
+              ))}
+            </ul>
             <ul className="mt-4 flex gap-3">
               {socialIcons.map((icon) => (
                 <SocialIcon key={icon.label} {...icon} />
@@ -66,7 +70,7 @@ export default function Footer() {
                 <span className="text-brand">View Map & Directions</span>
               </ContactRow>
               <ContactRow Icon={FaPhoneAlt}>
-                Phone & After Hours: <a href={`tel:${site.phone}`}>{site.phone}</a>
+                Available 24/7: <a href={`tel:${site.phone}`}>{site.phone}</a>
                 <br />
                 Fax: {site.fax}
               </ContactRow>

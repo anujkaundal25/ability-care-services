@@ -5,12 +5,12 @@ import AboutHero from "@/components/about/AboutHero";
 import CallToAction from "@/components/home/CallToAction";
 import Button from "@/components/ui/Button";
 import HandsHeart from "@/components/ui/HandsHeart";
-import { accreditation, services } from "@/data/site";
+import { credentials, services } from "@/data/site";
 
 export const metadata = {
   title: "About Us",
   description:
-    "Ability Care Services, Inc. is an ACHC accredited home health care agency in Clermont, Florida. Read about who we are, our mission and our team.",
+    "Ability Care Services, Inc. is an ACHC accredited and Medicare certified home health care agency in Clermont, Florida. Read about who we are, our mission and our team.",
 };
 
 const missionParts = [
@@ -69,10 +69,17 @@ function WhoWeAre() {
           Our Story
         </p>
         <h2 className="about-title">Who We Are</h2>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#dcefdc] px-4 py-2 font-semibold text-brand-dark">
-          <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
-          {accreditation}
-        </p>
+        <ul className="mt-4 flex flex-wrap gap-2 xl:flex-col xl:items-start">
+          {credentials.map((credential) => (
+            <li
+              key={credential}
+              className="flex items-center gap-2 rounded-full bg-[#dcefdc] px-4 py-2 font-semibold text-brand-dark"
+            >
+              <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
+              {credential}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="xl:pl-16">

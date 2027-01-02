@@ -1,7 +1,7 @@
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import { TbHeart, TbHome, TbRosetteDiscountCheck } from "react-icons/tb";
 import ClientStories from "@/components/home/ClientStories";
-import { accreditation } from "@/data/site";
+import { credentials } from "@/data/site";
 
 const reasons = [
   { line1: "Compassionate", line2: "& Respectful Care", Icon: TbHeart },
@@ -19,10 +19,17 @@ export default function WhyChooseUs() {
       <div className="relative max-xl:mx-auto max-xl:max-w-3xl max-xl:px-5 max-xl:pt-8 xl:absolute xl:top-[4.1rem] xl:left-[46.8rem] xl:w-[38.8rem]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[2rem] leading-tight font-bold text-black xl:text-[2.5rem]">Why Choose Us?</h2>
-          <p className="flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 font-semibold text-white">
-            <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
-            {accreditation}
-          </p>
+          <ul className="flex flex-wrap gap-2 xl:flex-col xl:gap-1.5">
+            {credentials.map((credential) => (
+              <li
+                key={credential}
+                className="flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 font-semibold text-white xl:py-1"
+              >
+                <TbRosetteDiscountCheck className="text-2xl" aria-hidden="true" />
+                {credential}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mt-2 h-[3px] w-[5.5rem] bg-linear-to-r from-[#5ba23a] to-brand" />
 
